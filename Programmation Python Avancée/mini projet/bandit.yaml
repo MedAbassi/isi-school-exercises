@@ -1,0 +1,5 @@
+# Configuration bandit du projet (voir audit/BANDIT.md).
+# B101 (assert_used) : dans les tests pytest, assert EST le mécanisme de vérification ;
+# ces fichiers ne sont jamais exécutés avec python -O. La règle reste active ailleurs.
+assert_used:
+  skips: ['*/tests/*', '*\tests\*', '*tests/test_*.py', '*tests\test_*.py']

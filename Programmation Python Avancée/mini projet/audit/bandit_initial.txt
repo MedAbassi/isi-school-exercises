@@ -1,0 +1,1139 @@
+Run started:2026-12-05 19:08:56.552169+00:00
+
+Test results:
+>> Issue: [B105:hardcoded_password_string] Possible hardcoded password: 'failed_password'
+   Severity: Low   Confidence: Medium
+   CWE: CWE-259 (https://cwe.mitre.org/data/definitions/259.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b105_hardcoded_password_string.html
+   Location: .\models.py:33:22
+32	
+33	    FAILED_PASSWORD = "failed_password"
+34	    FAILED_PASSWORD_INVALID_USER = "failed_password_invalid_user"
+
+--------------------------------------------------
+>> Issue: [B105:hardcoded_password_string] Possible hardcoded password: 'failed_password_invalid_user'
+   Severity: Low   Confidence: Medium
+   CWE: CWE-259 (https://cwe.mitre.org/data/definitions/259.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b105_hardcoded_password_string.html
+   Location: .\models.py:34:35
+33	    FAILED_PASSWORD = "failed_password"
+34	    FAILED_PASSWORD_INVALID_USER = "failed_password_invalid_user"
+35	    ACCEPTED_PASSWORD = "accepted_password"
+
+--------------------------------------------------
+>> Issue: [B105:hardcoded_password_string] Possible hardcoded password: 'accepted_password'
+   Severity: Low   Confidence: Medium
+   CWE: CWE-259 (https://cwe.mitre.org/data/definitions/259.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b105_hardcoded_password_string.html
+   Location: .\models.py:35:24
+34	    FAILED_PASSWORD_INVALID_USER = "failed_password_invalid_user"
+35	    ACCEPTED_PASSWORD = "accepted_password"
+36	    INVALID_USER = "invalid_user"
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: .\tests\test_detectors.py:44:8
+43	        alerts = BruteForceDetector(5, TEN_MIN).detect(failures(5))
+44	        assert len(alerts) == 1
+45	        alert = alerts[0]
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: .\tests\test_detectors.py:46:8
+45	        alert = alerts[0]
+46	        assert (alert.rule, alert.ip, alert.event_count) == ("brute_force", "10.0.0.1", 5)
+47	        assert alert.start == T0 and alert.end == T0 + timedelta(seconds=40)
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: .\tests\test_detectors.py:47:8
+46	        assert (alert.rule, alert.ip, alert.event_count) == ("brute_force", "10.0.0.1", 5)
+47	        assert alert.start == T0 and alert.end == T0 + timedelta(seconds=40)
+48	        assert alert.severity is Severity.MEDIUM
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: .\tests\test_detectors.py:48:8
+47	        assert alert.start == T0 and alert.end == T0 + timedelta(seconds=40)
+48	        assert alert.severity is Severity.MEDIUM
+49	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: .\tests\test_detectors.py:51:8
+50	    def test_negative_below_threshold(self):
+51	        assert BruteForceDetector(5, TEN_MIN).detect(failures(4)) == []
+52	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: .\tests\test_detectors.py:56:8
+55	            [OK, EventType.INVALID_USER, EventType.BREAK_IN_ATTEMPT, EventType.FAILED_NONE] * 3)]
+56	        assert BruteForceDetector(2, TEN_MIN).detect(events) == []
+57	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: .\tests\test_detectors.py:61:8
+60	        events = failures(5, every=150)  # 0, 150, ..., 600 s
+61	        assert len(BruteForceDetector(5, TEN_MIN).detect(events)) == 1
+62	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: .\tests\test_detectors.py:65:8
+64	        events = failures(5, every=150.25)  # dernier à 601 s
+65	        assert BruteForceDetector(5, TEN_MIN).detect(events) == []
+66	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: .\tests\test_detectors.py:71:8
+70	        raised = [detector.feed(e) for e in failures(5)]
+71	        assert [len(r) for r in raised] == [0, 0, 0, 0, 1]  # se déclenche au 5e exactement
+72	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: .\tests\test_detectors.py:76:8
+75	        events.sort(key=lambda e: e.timestamp)
+76	        assert BruteForceDetector(5, TEN_MIN).detect(events) == []
+77	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: .\tests\test_detectors.py:81:8
+80	        alerts = BruteForceDetector(5, TEN_MIN).detect(events)
+81	        assert len(alerts) == 1
+82	        assert "2 compte(s)" in alerts[0].description
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: .\tests\test_detectors.py:82:8
+81	        assert len(alerts) == 1
+82	        assert "2 compte(s)" in alerts[0].description
+83	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: .\tests\test_detectors.py:87:8
+86	        alerts = BruteForceDetector(5, TEN_MIN).detect(events)
+87	        assert len(alerts) == 1 and alerts[0].event_count == 5
+88	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: .\tests\test_detectors.py:92:8
+91	        alerts = BruteForceDetector(5, TEN_MIN).detect(events)
+92	        assert len(alerts) == 1
+93	        assert alerts[0].event_count == 600
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: .\tests\test_detectors.py:93:8
+92	        assert len(alerts) == 1
+93	        assert alerts[0].event_count == 600
+94	        assert alerts[0].severity is Severity.HIGH
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: .\tests\test_detectors.py:94:8
+93	        assert alerts[0].event_count == 600
+94	        assert alerts[0].severity is Severity.HIGH
+95	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: .\tests\test_detectors.py:99:8
+98	        alerts = BruteForceDetector(5, TEN_MIN).detect(events)
+99	        assert len(alerts) == 2
+100	        assert alerts[1].start == T0 + timedelta(hours=1)
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: .\tests\test_detectors.py:100:8
+99	        assert len(alerts) == 2
+100	        assert alerts[1].start == T0 + timedelta(hours=1)
+101	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: .\tests\test_detectors.py:105:8
+104	        events = failures(5)
+105	        assert detector.detect(events) == detector.detect(events)
+106	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: .\tests\test_detectors.py:116:8
+115	        BruteForceDetector(5, TEN_MIN).detect(events)
+116	        assert time.perf_counter() - started < 5  # quadratique : plusieurs minutes
+117	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: .\tests\test_detectors.py:126:8
+125	        alerts = UserEnumerationDetector(5).detect(self.users(["a", "b", "c", "d", "e"]))
+126	        assert len(alerts) == 1
+127	        assert alerts[0].rule == "user_enumeration"
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: .\tests\test_detectors.py:127:8
+126	        assert len(alerts) == 1
+127	        assert alerts[0].rule == "user_enumeration"
+128	        assert "5 noms" in alerts[0].description
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: .\tests\test_detectors.py:128:8
+127	        assert alerts[0].rule == "user_enumeration"
+128	        assert "5 noms" in alerts[0].description
+129	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: .\tests\test_detectors.py:131:8
+130	    def test_negative_many_attempts_same_user(self):
+131	        assert UserEnumerationDetector(5).detect(self.users(["root"] * 100, event_type=FAIL)) == []
+132	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: .\tests\test_detectors.py:134:8
+133	    def test_limit_k_minus_one_distinct(self):
+134	        assert UserEnumerationDetector(5).detect(self.users(["a", "b", "c", "d", "a", "b"])) == []
+135	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: .\tests\test_detectors.py:137:8
+136	    def test_limit_exactly_k_distinct(self):
+137	        assert len(UserEnumerationDetector(5).detect(self.users(["a", "b", "c", "d", "a", "e"]))) == 1
+138	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: .\tests\test_detectors.py:147:8
+146	        ]
+147	        assert UserEnumerationDetector(4).detect(events)[0].event_count == 4
+148	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: .\tests\test_detectors.py:151:8
+150	        events = self.users(["a", "b", "c"], ip="1.1.1.1") + self.users(["d", "e"], ip="2.2.2.2")
+151	        assert UserEnumerationDetector(5).detect(events) == []
+152	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: .\tests\test_detectors.py:157:8
+156	        raised = [len(detector.feed(e)) for e in self.users(["a", "b", "c", "d"])]
+157	        assert raised == [0, 1, 0, 0]
+158	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: .\tests\test_detectors.py:161:8
+160	        alerts = UserEnumerationDetector(5).detect(self.users([f"u{i}" for i in range(15)]))
+161	        assert alerts[0].severity is Severity.HIGH
+162	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: .\tests\test_detectors.py:169:8
+168	        alerts = CompromiseDetector(5, TEN_MIN).detect(events)
+169	        assert len(alerts) == 1
+170	        alert = alerts[0]
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: .\tests\test_detectors.py:171:8
+170	        alert = alerts[0]
+171	        assert alert.severity is Severity.CRITICAL
+172	        assert alert.event_count == 6
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: .\tests\test_detectors.py:172:8
+171	        assert alert.severity is Severity.CRITICAL
+172	        assert alert.event_count == 6
+173	        assert alert.start == T0 and alert.end == T0 + timedelta(seconds=60)
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: .\tests\test_detectors.py:173:8
+172	        assert alert.event_count == 6
+173	        assert alert.start == T0 and alert.end == T0 + timedelta(seconds=60)
+174	        assert "admin" in alert.description
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: .\tests\test_detectors.py:174:8
+173	        assert alert.start == T0 and alert.end == T0 + timedelta(seconds=60)
+174	        assert "admin" in alert.description
+175	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: .\tests\test_detectors.py:177:8
+176	    def test_negative_success_without_failures(self):
+177	        assert CompromiseDetector(5, TEN_MIN).detect([make_entry(0, event_type=OK)]) == []
+178	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: .\tests\test_detectors.py:181:8
+180	        events = failures(10, ip="6.6.6.6") + [make_entry(200, ip="7.7.7.7", event_type=OK)]
+181	        assert CompromiseDetector(5, TEN_MIN).detect(events) == []
+182	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: .\tests\test_detectors.py:185:8
+184	        events = failures(4) + [make_entry(60, event_type=OK)]
+185	        assert CompromiseDetector(5, TEN_MIN).detect(events) == []
+186	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: .\tests\test_detectors.py:190:8
+189	        # seuls les échecs de [41 s, 641 s] comptent : 0 -> pas d'alerte
+190	        assert CompromiseDetector(5, TEN_MIN).detect(events) == []
+191	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: .\tests\test_detectors.py:194:8
+193	        events = failures(5) + [make_entry(600, event_type=OK)]  # 1er échec pile 10 min avant
+194	        assert len(CompromiseDetector(5, TEN_MIN).detect(events)) == 1
+195	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: .\tests\test_detectors.py:198:8
+197	        events = failures(5) + [make_entry(60, event_type=OK), make_entry(70, event_type=OK)]
+198	        assert len(CompromiseDetector(5, TEN_MIN).detect(events)) == 1
+199	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: .\tests\test_detectors.py:210:8
+209	        alerts = build_default_engine(5, 10, 5).run(reversed(events))  # entrée volontairement désordonnée
+210	        assert [a.severity for a in alerts] == sorted((a.severity for a in alerts), reverse=True)
+211	        assert alerts[0].rule == "compromise"
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: .\tests\test_detectors.py:211:8
+210	        assert [a.severity for a in alerts] == sorted((a.severity for a in alerts), reverse=True)
+211	        assert alerts[0].rule == "compromise"
+212	        medium = [a for a in alerts if a.severity is Severity.MEDIUM]
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: .\tests\test_detectors.py:213:8
+212	        medium = [a for a in alerts if a.severity is Severity.MEDIUM]
+213	        assert [a.start for a in medium] == sorted(a.start for a in medium)
+214	        assert {a.rule for a in alerts} == {"brute_force", "user_enumeration", "compromise"}
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: .\tests\test_detectors.py:214:8
+213	        assert [a.start for a in medium] == sorted(a.start for a in medium)
+214	        assert {a.rule for a in alerts} == {"brute_force", "user_enumeration", "compromise"}
+215	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: .\tests\test_detectors.py:230:8
+229	        alerts = engine.run([make_entry(0, event_type=EventType.BREAK_IN_ATTEMPT)] + failures(5, start=1))
+230	        assert [a.rule for a in alerts] == ["brute_force", "break_in"]
+231	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: .\tests\test_detectors.py:236:8
+235	        raised = [alert for e in failures(5) for alert in engine.feed(e)]
+236	        assert [a.rule for a in raised] == ["brute_force"]
+237	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: .\tests\test_parsing.py:46:4
+45	    entry = parser.parse_line(HEADER + message)
+46	    assert entry is not None
+47	    assert entry.event_type is event_type
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: .\tests\test_parsing.py:47:4
+46	    assert entry is not None
+47	    assert entry.event_type is event_type
+48	    assert entry.ip == ip
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: .\tests\test_parsing.py:48:4
+47	    assert entry.event_type is event_type
+48	    assert entry.ip == ip
+49	    assert entry.user == user
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: .\tests\test_parsing.py:49:4
+48	    assert entry.ip == ip
+49	    assert entry.user == user
+50	    assert entry.port == port
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: .\tests\test_parsing.py:50:4
+49	    assert entry.user == user
+50	    assert entry.port == port
+51	    assert entry.pid == 24200
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: .\tests\test_parsing.py:51:4
+50	    assert entry.port == port
+51	    assert entry.pid == 24200
+52	    assert entry.count == 1
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: .\tests\test_parsing.py:52:4
+51	    assert entry.pid == 24200
+52	    assert entry.count == 1
+53	    assert entry.timestamp == datetime(2016, 12, 10, 6, 55, 48)
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: .\tests\test_parsing.py:53:4
+52	    assert entry.count == 1
+53	    assert entry.timestamp == datetime(2016, 12, 10, 6, 55, 48)
+54	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: .\tests\test_parsing.py:58:4
+57	    entry = parser.parse_line(HEADER + "Failed password for invalid user root from 1.2.3.4 port 1 ssh2")
+58	    assert entry.event_type is EventType.FAILED_PASSWORD_INVALID_USER
+59	    assert entry.user == "root"
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: .\tests\test_parsing.py:59:4
+58	    assert entry.event_type is EventType.FAILED_PASSWORD_INVALID_USER
+59	    assert entry.user == "root"
+60	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: .\tests\test_parsing.py:65:4
+64	    entry = parser.parse_line(line)
+65	    assert entry.event_type is EventType.FAILED_PASSWORD
+66	    assert entry.count == 5
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: .\tests\test_parsing.py:66:4
+65	    assert entry.event_type is EventType.FAILED_PASSWORD
+66	    assert entry.count == 5
+67	    assert entry.ip == "5.36.59.76"
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: .\tests\test_parsing.py:67:4
+66	    assert entry.count == 5
+67	    assert entry.ip == "5.36.59.76"
+68	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: .\tests\test_parsing.py:73:4
+72	    empty = parser.parse_line(HEADER + "Invalid user  from 5.188.10.180")
+73	    assert spaced.user == " 0101"
+74	    assert empty.user == ""
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: .\tests\test_parsing.py:74:4
+73	    assert spaced.user == " 0101"
+74	    assert empty.user == ""
+75	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: .\tests\test_parsing.py:79:4
+78	    entry = parser.parse_line(HEADER + "Failed password for root from 2001:db8::1 port 22 ssh2")
+79	    assert entry.ip == "2001:db8::1"
+80	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: .\tests\test_parsing.py:85:4
+84	    lines = [HEADER + "pam_unix(sshd:auth): check pass; user unknown"]
+85	    assert list(parser.parse_lines(lines)) == []
+86	    assert parser.stats.lines_ignored == 1
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: .\tests\test_parsing.py:86:4
+85	    assert list(parser.parse_lines(lines)) == []
+86	    assert parser.stats.lines_ignored == 1
+87	    assert parser.stats.lines_malformed == 0
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: .\tests\test_parsing.py:87:4
+86	    assert parser.stats.lines_ignored == 1
+87	    assert parser.stats.lines_malformed == 0
+88	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: .\tests\test_parsing.py:104:4
+103	def test_malformed_line_does_not_crash(parser, line):
+104	    assert list(parser.parse_lines([line])) == []
+105	    assert parser.stats.lines_read == 1
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: .\tests\test_parsing.py:105:4
+104	    assert list(parser.parse_lines([line])) == []
+105	    assert parser.stats.lines_read == 1
+106	    assert parser.stats.lines_ignored == 1
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: .\tests\test_parsing.py:106:4
+105	    assert parser.stats.lines_read == 1
+106	    assert parser.stats.lines_ignored == 1
+107	    assert parser.stats.lines_malformed == 1
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: .\tests\test_parsing.py:107:4
+106	    assert parser.stats.lines_ignored == 1
+107	    assert parser.stats.lines_malformed == 1
+108	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: .\tests\test_parsing.py:112:4
+111	    lines = ["garbage", HEADER + "Invalid user a from 1.1.1.1", "\x00\x01", HEADER + "Invalid user b from 1.1.1.1"]
+112	    assert [e.user for e in parser.parse_lines(lines)] == ["a", "b"]
+113	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: .\tests\test_parsing.py:126:4
+125	    stats = parser.stats
+126	    assert len(entries) == 2
+127	    assert (stats.lines_read, stats.lines_recognized, stats.lines_ignored, stats.lines_malformed) == (5, 2, 3, 1)
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: .\tests\test_parsing.py:127:4
+126	    assert len(entries) == 2
+127	    assert (stats.lines_read, stats.lines_recognized, stats.lines_ignored, stats.lines_malformed) == (5, 2, 3, 1)
+128	    assert stats.lines_read == stats.lines_recognized + stats.lines_ignored
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: .\tests\test_parsing.py:128:4
+127	    assert (stats.lines_read, stats.lines_recognized, stats.lines_ignored, stats.lines_malformed) == (5, 2, 3, 1)
+128	    assert stats.lines_read == stats.lines_recognized + stats.lines_ignored
+129	    assert stats.by_type[EventType.FAILED_PASSWORD] == 1
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: .\tests\test_parsing.py:129:4
+128	    assert stats.lines_read == stats.lines_recognized + stats.lines_ignored
+129	    assert stats.by_type[EventType.FAILED_PASSWORD] == 1
+130	    assert stats.by_type[EventType.ACCEPTED_PASSWORD] == 1
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: .\tests\test_parsing.py:130:4
+129	    assert stats.by_type[EventType.FAILED_PASSWORD] == 1
+130	    assert stats.by_type[EventType.ACCEPTED_PASSWORD] == 1
+131	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: .\tests\test_parsing.py:136:4
+135	    list(parser.parse_lines(["z"]))
+136	    assert parser.stats.lines_read == 1
+137	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: .\tests\test_parsing.py:146:4
+145	    first, second = parser.parse_lines(lines)
+146	    assert first.timestamp == datetime(2016, 12, 31, 23, 59, 59)
+147	    assert second.timestamp == datetime(2017, 1, 1, 0, 0, 1)
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: .\tests\test_parsing.py:147:4
+146	    assert first.timestamp == datetime(2016, 12, 31, 23, 59, 59)
+147	    assert second.timestamp == datetime(2017, 1, 1, 0, 0, 1)
+148	    assert second.timestamp > first.timestamp
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: .\tests\test_parsing.py:148:4
+147	    assert second.timestamp == datetime(2017, 1, 1, 0, 0, 1)
+148	    assert second.timestamp > first.timestamp
+149	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: .\tests\test_parsing.py:155:4
+154	    result = parser.parse(log)
+155	    assert isinstance(result, types.GeneratorType)
+156	    assert parser.stats.lines_read == 0  # rien n'est lu avant la consommation
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: .\tests\test_parsing.py:156:4
+155	    assert isinstance(result, types.GeneratorType)
+156	    assert parser.stats.lines_read == 0  # rien n'est lu avant la consommation
+157	    assert len(list(result)) == 1
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: .\tests\test_parsing.py:157:4
+156	    assert parser.stats.lines_read == 0  # rien n'est lu avant la consommation
+157	    assert len(list(result)) == 1
+158	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: .\tests\test_parsing.py:180:4
+179	    entries = list(parser.parse(SAMPLE_LOG))
+180	    assert parser.stats.lines_read == 2000
+181	    assert parser.stats.lines_malformed == 0
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: .\tests\test_parsing.py:181:4
+180	    assert parser.stats.lines_read == 2000
+181	    assert parser.stats.lines_malformed == 0
+182	    assert len(entries) == parser.stats.lines_recognized
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: .\tests\test_parsing.py:182:4
+181	    assert parser.stats.lines_malformed == 0
+182	    assert len(entries) == parser.stats.lines_recognized
+183	    assert parser.stats.by_type[EventType.ACCEPTED_PASSWORD] == 1
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: .\tests\test_parsing.py:183:4
+182	    assert len(entries) == parser.stats.lines_recognized
+183	    assert parser.stats.by_type[EventType.ACCEPTED_PASSWORD] == 1
+184	    assert all(a.timestamp <= b.timestamp for a, b in zip(entries, entries[1:]))
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: .\tests\test_parsing.py:184:4
+183	    assert parser.stats.by_type[EventType.ACCEPTED_PASSWORD] == 1
+184	    assert all(a.timestamp <= b.timestamp for a, b in zip(entries, entries[1:]))
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: .\tests\test_report.py:25:4
+24	    path.write_bytes(data)
+25	    assert report.sha256_file(path, chunk_size=4096) == hashlib.sha256(data).hexdigest()
+26	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: .\tests\test_report.py:31:4
+30	    escaped = report.md(hostile)
+31	    assert "<script>" not in escaped
+32	    assert "\\|" in escaped and "\n" not in escaped
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: .\tests\test_report.py:32:4
+31	    assert "<script>" not in escaped
+32	    assert "\\|" in escaped and "\n" not in escaped
+33	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: .\tests\test_report.py:45:4
+44	        report.build_arg_parser().parse_args([str(log), *extra])
+45	    assert exc.value.code == 2
+46	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: .\tests\test_report.py:74:4
+73	    stats = compute_statistics(to_dataframe(entries))
+74	    assert stats.total_failures == 4
+75	    assert stats.invalid_user_ratio == pytest.approx(0.25)
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: .\tests\test_report.py:75:4
+74	    assert stats.total_failures == 4
+75	    assert stats.invalid_user_ratio == pytest.approx(0.25)
+76	    assert stats.top_ips.to_dict() == {"1.1.1.1": 4}
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: .\tests\test_report.py:76:4
+75	    assert stats.invalid_user_ratio == pytest.approx(0.25)
+76	    assert stats.top_ips.to_dict() == {"1.1.1.1": 4}
+77	    assert stats.top_users.index[0] == "root"
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: .\tests\test_report.py:77:4
+76	    assert stats.top_ips.to_dict() == {"1.1.1.1": 4}
+77	    assert stats.top_users.index[0] == "root"
+78	    assert stats.hourly[8] == 4 and stats.hourly[9] == 1 and stats.hourly.sum() == 5
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: .\tests\test_report.py:78:4
+77	    assert stats.top_users.index[0] == "root"
+78	    assert stats.hourly[8] == 4 and stats.hourly[9] == 1 and stats.hourly.sum() == 5
+79	    assert len(stats.hourly) == 24
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: .\tests\test_report.py:79:4
+78	    assert stats.hourly[8] == 4 and stats.hourly[9] == 1 and stats.hourly.sum() == 5
+79	    assert len(stats.hourly) == 24
+80	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: .\tests\test_report.py:84:4
+83	    stats = compute_statistics(to_dataframe([]))
+84	    assert stats.total_failures == 0 and stats.invalid_user_ratio == 0.0
+85	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: .\tests\test_report.py:96:4
+95	
+96	    assert report.main([str(log), "-o", str(out), "--json"]) == 0
+97	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: .\tests\test_report.py:99:4
+98	    text = (out / "report.md").read_text(encoding="utf-8")
+99	    assert hashlib.sha256(log.read_bytes()).hexdigest() in text
+100	    for section in ("Résumé chiffré", "Intégrité des preuves", "### CRITICAL", "Recommandations",
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: .\tests\test_report.py:102:8
+101	                    "R1", "R2", "R3", "figures/hourly.png"):
+102	        assert section in text
+103	    assert (out / "figures" / "top_ips.png").stat().st_size > 0
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: .\tests\test_report.py:103:4
+102	        assert section in text
+103	    assert (out / "figures" / "top_ips.png").stat().st_size > 0
+104	    payload = json.loads((out / "alerts.json").read_text(encoding="utf-8"))
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: .\tests\test_report.py:105:4
+104	    payload = json.loads((out / "alerts.json").read_text(encoding="utf-8"))
+105	    assert payload["parser"] == {"lines_read": 12, "lines_recognized": 11, "lines_ignored": 1, "lines_malformed": 1}
+106	    assert payload["alerts"][0]["severity"] == "CRITICAL"
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: .\tests\test_report.py:106:4
+105	    assert payload["parser"] == {"lines_read": 12, "lines_recognized": 11, "lines_ignored": 1, "lines_malformed": 1}
+106	    assert payload["alerts"][0]["severity"] == "CRITICAL"
+107	    assert {a["rule"] for a in payload["alerts"]} == {"compromise", "brute_force", "user_enumeration"}
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: .\tests\test_report.py:107:4
+106	    assert payload["alerts"][0]["severity"] == "CRITICAL"
+107	    assert {a["rule"] for a in payload["alerts"]} == {"compromise", "brute_force", "user_enumeration"}
+108	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: .\tests\test_report.py:112:4
+111	def test_sample_report(tmp_path):
+112	    assert report.main([str(SAMPLE_LOG), "-o", str(tmp_path)]) == 0
+113	    assert "183.62.140.253" in (tmp_path / "report.md").read_text(encoding="utf-8")
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: .\tests\test_report.py:113:4
+112	    assert report.main([str(SAMPLE_LOG), "-o", str(tmp_path)]) == 0
+113	    assert "183.62.140.253" in (tmp_path / "report.md").read_text(encoding="utf-8")
+114	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: .\tests\test_report.py:143:4
+142	    alert = json.loads(next(line for line in output.splitlines() if "brute_force" in line))
+143	    assert alert["ip"] == "4.4.4.4" and alert["severity"] == "MEDIUM"
+
+--------------------------------------------------
+
+Code scanned:
+	Total lines of code: 1572
+	Total lines skipped (#nosec): 0
+	Total potential issues skipped due to specifically being disabled (e.g., #nosec BXXX): 0
+
+Run metrics:
+	Total issues (by severity):
+		Undefined: 0
+		Low: 112
+		Medium: 0
+		High: 0
+	Total issues (by confidence):
+		Undefined: 0
+		Low: 0
+		Medium: 3
+		High: 109
+Files skipped (0):

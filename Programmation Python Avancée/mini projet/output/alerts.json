@@ -1,0 +1,163 @@
+{
+  "log_file": "SSH_25.log",
+  "sha256": "1e4912727fa88245113d41b16a0cd25ceadba7f931e1c406542885b91254264f",
+  "analysed_at": "2026-12-05T19:41:10+00:00",
+  "parameters": {
+    "threshold": 5,
+    "window_minutes": 10,
+    "distinct_users": 5,
+    "year": 2016
+  },
+  "parser": {
+    "lines_read": 2000,
+    "lines_recognized": 733,
+    "lines_ignored": 1267,
+    "lines_malformed": 0
+  },
+  "alerts": [
+    {
+      "severity": "HIGH",
+      "rule": "user_enumeration",
+      "ip": "103.99.0.122",
+      "event_count": 81,
+      "start": "2016-12-10T09:11:20",
+      "end": "2016-12-10T11:04:45",
+      "description": "19 noms d'utilisateurs distincts essayés (ex. : 1234, Management, PlcmSpIp, admin, anonymous…)"
+    },
+    {
+      "severity": "HIGH",
+      "rule": "brute_force",
+      "ip": "187.141.143.180",
+      "event_count": 80,
+      "start": "2016-12-10T09:12:48",
+      "end": "2016-12-10T09:20:02",
+      "description": "80 échecs d'authentification (seuil 5 en 10 min) visant 28 compte(s)"
+    },
+    {
+      "severity": "HIGH",
+      "rule": "user_enumeration",
+      "ip": "187.141.143.180",
+      "event_count": 109,
+      "start": "2016-12-10T09:12:48",
+      "end": "2016-12-10T09:20:02",
+      "description": "28 noms d'utilisateurs distincts essayés (ex. : abc, bssh, butter, cyrus, deploy…)"
+    },
+    {
+      "severity": "HIGH",
+      "rule": "brute_force",
+      "ip": "183.62.140.253",
+      "event_count": 286,
+      "start": "2016-12-10T10:54:29",
+      "end": "2016-12-10T11:04:43",
+      "description": "286 échecs d'authentification (seuil 5 en 10 min) visant 10 compte(s)"
+    },
+    {
+      "severity": "MEDIUM",
+      "rule": "brute_force",
+      "ip": "5.36.59.76",
+      "event_count": 6,
+      "start": "2016-12-10T07:13:43",
+      "end": "2016-12-10T07:13:56",
+      "description": "6 échecs d'authentification (seuil 5 en 10 min) visant 1 compte(s)"
+    },
+    {
+      "severity": "MEDIUM",
+      "rule": "brute_force",
+      "ip": "112.95.230.3",
+      "event_count": 26,
+      "start": "2016-12-10T07:27:52",
+      "end": "2016-12-10T07:28:51",
+      "description": "26 échecs d'authentification (seuil 5 en 10 min) visant 3 compte(s)"
+    },
+    {
+      "severity": "MEDIUM",
+      "rule": "brute_force",
+      "ip": "123.235.32.19",
+      "event_count": 7,
+      "start": "2016-12-10T07:32:27",
+      "end": "2016-12-10T07:34:23",
+      "description": "7 échecs d'authentification (seuil 5 en 10 min) visant 1 compte(s)"
+    },
+    {
+      "severity": "MEDIUM",
+      "rule": "user_enumeration",
+      "ip": "5.188.10.180",
+      "event_count": 29,
+      "start": "2016-12-10T08:24:32",
+      "end": "2016-12-10T08:26:24",
+      "description": "7 noms d'utilisateurs distincts essayés (ex. :  0101, 0, 1234, admin, default…)"
+    },
+    {
+      "severity": "MEDIUM",
+      "rule": "brute_force",
+      "ip": "5.188.10.180",
+      "event_count": 18,
+      "start": "2016-12-10T08:24:35",
+      "end": "2016-12-10T08:26:24",
+      "description": "18 échecs d'authentification (seuil 5 en 10 min) visant 7 compte(s)"
+    },
+    {
+      "severity": "MEDIUM",
+      "rule": "brute_force",
+      "ip": "106.5.5.195",
+      "event_count": 6,
+      "start": "2016-12-10T08:39:49",
+      "end": "2016-12-10T08:39:59",
+      "description": "6 échecs d'authentification (seuil 5 en 10 min) visant 1 compte(s)"
+    },
+    {
+      "severity": "MEDIUM",
+      "rule": "brute_force",
+      "ip": "185.190.58.151",
+      "event_count": 17,
+      "start": "2016-12-10T09:07:58",
+      "end": "2016-12-10T09:12:59",
+      "description": "17 échecs d'authentification (seuil 5 en 10 min) visant 3 compte(s)"
+    },
+    {
+      "severity": "MEDIUM",
+      "rule": "brute_force",
+      "ip": "103.99.0.122",
+      "event_count": 30,
+      "start": "2016-12-10T09:11:21",
+      "end": "2016-12-10T09:12:44",
+      "description": "30 échecs d'authentification (seuil 5 en 10 min) visant 19 compte(s)"
+    },
+    {
+      "severity": "MEDIUM",
+      "rule": "brute_force",
+      "ip": "60.2.12.12",
+      "event_count": 5,
+      "start": "2016-12-10T10:04:54",
+      "end": "2016-12-10T10:05:22",
+      "description": "5 échecs d'authentification (seuil 5 en 10 min) visant 1 compte(s)"
+    },
+    {
+      "severity": "MEDIUM",
+      "rule": "brute_force",
+      "ip": "119.4.203.64",
+      "event_count": 6,
+      "start": "2016-12-10T10:14:01",
+      "end": "2016-12-10T10:14:13",
+      "description": "6 échecs d'authentification (seuil 5 en 10 min) visant 1 compte(s)"
+    },
+    {
+      "severity": "MEDIUM",
+      "rule": "user_enumeration",
+      "ip": "183.62.140.253",
+      "event_count": 295,
+      "start": "2016-12-10T10:54:27",
+      "end": "2016-12-10T11:04:43",
+      "description": "10 noms d'utilisateurs distincts essayés (ex. : 123, 123456, boot, dff, git…)"
+    },
+    {
+      "severity": "MEDIUM",
+      "rule": "brute_force",
+      "ip": "103.99.0.122",
+      "event_count": 16,
+      "start": "2016-12-10T11:03:39",
+      "end": "2016-12-10T11:04:45",
+      "description": "16 échecs d'authentification (seuil 5 en 10 min) visant 12 compte(s)"
+    }
+  ]
+}
